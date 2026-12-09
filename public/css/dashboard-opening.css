@@ -1,0 +1,166 @@
+/* =====================================================================
+   DASHBOARD OPENING ANIMATION
+   Aktif hanya saat <html> punya class .is-dash-opening. Setelah selesai
+   semua class dilepas, sehingga dashboard kembali persis seperti semula.
+   ===================================================================== */
+
+html.is-dash-opening {
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+html.is-dash-opening .app {
+    pointer-events: none;
+}
+
+
+/* ----- keadaan awal (tersembunyi) ----- */
+
+html.is-dash-opening .sidebar {
+    opacity: 0;
+}
+
+html.is-dash-opening .brand-mark img {
+    opacity: 0;
+}
+
+/* slide dari kiri */
+html.is-dash-opening :is(.brand-text, .menu > .nav-item, .account-card, .logout-btn) {
+    opacity: 0;
+    transform: translateX(-12px);
+}
+
+/* slide ke bawah (header) */
+html.is-dash-opening :is(.topbar .greeting, .topbar-right) {
+    opacity: 0;
+    transform: translateY(-12px);
+}
+
+/* slide ke atas (konten) */
+html.is-dash-opening :is(main > .hero, .stat-card, main > .section-title, .quick-card, .two-col > .panel) {
+    opacity: 0;
+    transform: translateY(18px);
+}
+
+/* fade saja */
+html.is-dash-opening :is(.menu-toggle, footer.page-note) {
+    opacity: 0;
+}
+
+
+/* ----- keadaan tampil (bertahap; jeda --d diisi oleh JS) ----- */
+
+html.is-dash-opening.is-dash-run .sidebar {
+    opacity: 1;
+    transition: opacity .45s ease;
+}
+
+html.is-dash-opening.is-dash-run :is(.brand-text, .menu > .nav-item, .account-card, .logout-btn,
+    .topbar .greeting, .topbar-right,
+    main > .hero, .stat-card, main > .section-title, .quick-card, .two-col > .panel) {
+    opacity: 1;
+    transform: none;
+    transition: opacity .55s ease var(--d, 0s), transform .75s var(--ease-out) var(--d, 0s);
+}
+
+html.is-dash-opening.is-dash-run :is(.menu-toggle, footer.page-note) {
+    opacity: 1;
+    transition: opacity .8s ease var(--d, 0s);
+}
+
+/* logo asli di sidebar tampil tepat saat logo terbang mendarat */
+html.is-dash-opening.dash-landed .brand-mark img {
+    opacity: 1;
+    transition: none;
+}
+
+
+/* ----- lewati: percepat semua transisi ----- */
+
+html.is-dash-skipping * {
+    transition-delay: 0s !important;
+    transition-duration: .25s !important;
+}
+
+
+/* ----- logo yang terbang (dibuat oleh JS, dihapus saat mendarat) ----- */
+
+.dash-fly {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: var(--s, 150px);
+    height: var(--s, 150px);
+    margin: calc(var(--s, 150px) / -2) 0 0 calc(var(--s, 150px) / -2);
+    object-fit: contain;
+    z-index: 1000;
+    pointer-events: none;
+    transform: translate(150vw, 30vh);
+    filter: drop-shadow(0 14px 22px rgba(7, 92, 60, .28));
+    will-change: transform, opacity;
+}
+
+
+/* ----- tombol lewati ----- */
+
+.dash-skip {
+    display: none;
+}
+
+html.is-dash-opening .dash-skip {
+    display: inline-flex;
+    align-items: center;
+    position: fixed;
+    z-index: 1001;
+    right: max(20px, env(safe-area-inset-right, 0px));
+    bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    padding: 9px 18px;
+    border: 1px solid #DCE9E2;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .92);
+    color: #075C3C;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(7, 92, 60, .12);
+    opacity: 0;
+    animation: dash-skip-in .5s ease .8s forwards;
+    transition: background .2s ease, color .2s ease;
+}
+
+html.is-dash-opening .dash-skip:hover {
+    background: #075C3C;
+    color: #fff;
+}
+
+html.is-dash-opening .dash-skip:focus-visible {
+    outline: 3px solid rgba(21, 154, 91, .45);
+    outline-offset: 2px;
+}
+
+html.is-dash-skipping .dash-skip {
+    animation: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes dash-skip-in {
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ----- hormati prefers-reduced-motion ----- */
+
+@media (prefers-reduced-motion: reduce) {
+    .dash-fly,
+    .dash-skip {
+        display: none !important;
+    }
+    html.is-dash-opening * {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}

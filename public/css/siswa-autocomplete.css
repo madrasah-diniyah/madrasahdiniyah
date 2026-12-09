@@ -1,0 +1,64 @@
+.ac-wrap {
+    position: relative
+}
+
+.ac-row {
+    display: flex;
+    gap: 8px
+}
+
+.ac-row input {
+    flex: 1;
+    min-width: 0
+}
+
+.ac-list {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 60;
+    margin-top: 4px;
+    background: var(--card, #fff);
+    border: 1px solid var(--border, #dcdfe4);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    max-height: 280px;
+    overflow: auto;
+    display: none
+}
+
+.ac-list.open {
+    display: block
+}
+
+.ac-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 13.4px
+}
+
+.ac-item:hover,
+.ac-item.active {
+    background: rgba(0, 0, 0, .05)
+}
+
+.ac-item small {
+    color: var(--text-soft, #667085);
+    white-space: nowrap
+}
+
+.ac-empty {
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--text-soft, #667085)
+}
+
+.ac-selected {
+    margin-top: 6px;
+    font-size: 12.6px;
+    color: var(--text-mid, #475467)
+}
